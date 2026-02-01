@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+  <source src="sounds/song.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" class="music-btn">🔊</button>
+
+    <div class="hearts-bg"></div>
+
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+ <div class="page text-center p-4 hero-love-page" id="page1">
+
+  
+  <div class="hero-card">
+    <h2 class="hero-small">Hey there 💕</h2>
+
+    <h1 class="hero-title">
+      HAPPY VALENTINE'S DAY  
+      <br>
+      <span>MY LOVE</span> 💘
+    </h1>
+
+    <div class="sparkle-divider">✨ 💖 ✨</div>
+
+    <button class="hero-btn" onclick="yes()">
+      LET’S GO 💝
+    </button>
+
+    <p class="hero-foot">
+      Made with all my love just for you 🥹❤️
+    </p>
+  </div>
+
+</div>
+
+
+  <!-- YES PAGE -->
+<div class="page text-center p-4 d-none" id="yesPage">
+
+
+    <h1>MY HEART IS YOURS ❤️
+</h1>
+    <p class="hero-sub">
+  Something special is waiting for you 💝
+</p>
+<p class="click-hint">Tap the gift 💌</p>
+
+
+
+     
+
+    <div class="gift-buttons mt-4">
+  <button class="gift-btn gift-icon-btn gift-main-btn" onclick="gift(1)">
+  🎁
+</button>
+
+  <!-- <button class="gift-btn" onclick="gift(2)">Gift 2</button>
+  <button class="gift-btn" onclick="gift(3)">Gift 3</button> -->
+</div>
+
+    <!-- <button class="btn btn-outline-dark mt-3" onclick="restart()">
+    Restart 🔁
+  </button> -->
+  </div>
+  
+
+
+  <!-- GIFT PAGE -->
+ <div class="page text-center p-4 d-none" id="giftPage">
+
+    <!-- LEFT SIDE LOVE NOTES -->
+<div class="gift-side left-side">
+  <div class="love-card">
+    💌 I will always love you<br>no matter what
+  </div>
+
+  <div class="love-card">
+    💖 You are the best part<br>of my life
+  </div>
+
+  <div class="love-card">
+    🌹 Every heartbeat of mine<br>whispers your name
+  </div>
+
+  <div class="love-card">
+    💞 Loving you is my<br>favorite habit
+  </div>
+
+  <div class="love-card">
+    ✨ My world feels complete<br>only with you
+  </div>
+</div>
+
+
+<!-- RIGHT SIDE LOVE NOTES -->
+<div class="gift-side right-side">
+  <div class="love-card">
+    💕 You will forever be<br>my only option
+  </div>
+
+  <div class="love-card">
+    💘 I can’t imagine a life<br>without you
+  </div>
+
+  <div class="love-card">
+    🥰 You are my today,<br>my tomorrow, my always
+  </div>
+
+  <div class="love-card">
+    💫 With you, even ordinary<br>moments feel magical
+  </div>
+
+  <div class="love-card">
+    ❤️ I choose you — again<br>and again, every day
+  </div>
+
+  
+</div>
+
+
+
+
+
+
+  <h2 id="giftText"></h2>
+
+  <h2 id="typeText" class="typing-text"></h2>
+
+
+  <!-- IMAGE FOR GIFT 1 & 2 -->
+  <img id="giftImage" class="img-fluid rounded mt-3 d-none" />
+  <div class="mt-4 d-none" id="nextGiftBtn">
+  <!-- <button class="btn btn-pink">
+    💝 Open Gift 2
+  </button> -->
+  <button class="gift-box-btn" onclick="gift(2)">
+  🎁
+</button>
+<p class="next-sub">Open your next surprise</p>
+
+</div>
+  <!-- EXTRA LOVE DECOR (ONLY FOR GIFT 2) -->
+<div class="love-decor d-none" id="loveDecor">
+  <span>💖</span>
+  <span>💕</span>
+  <span>💘</span>
+  <span>💞</span>
+  <span>🌹</span>
+  <span>💋</span>
+  <span>✨</span>
+  <span>😍</span>
+</div>
+
+
+  <div class="love-action mt-3 d-none" id="loveBtn">
+  <p class="mb-2">Tap my heart 💖</p>
+  <button class="heart-btn" onclick="openPhotos()">❤️</button>
+  <!-- NEXT GIFT 3 BUTTON -->
+<div class="mt-4 d-none" id="nextGift3Btn">
+  <!-- <button class="btn btn-pink">
+    🎶 Open Gift 3
+  </button> -->
+  <div class="gift3-wrap">
+  <p class="gift3-hint">One last surprise… 🎶</p>
+
+  <button class="music-disc-btn" onclick="gift(3)">
+    🎵
+  </button>
+
+  <p class="gift3-sub">Tap to feel my heart</p>
+</div>
+
+</div>
+
+
+</div>
+
+
+
+  <!-- SONG QR -->
+  <div id="qr" class="mt-3 d-none song-box">
+  <div class="music-notes">🎶 🎵 🎶</div>
+
+ 
+  <p class="song-sub">Scan & feel every beat of my heart 💖</p>
+
+  <div class="qr-glow">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://open.spotify.com/track/1QJXwGVMfJLdGCnBSfTcD">
+  </div>
+
+  <p class="song-footer">This song = Us ✨</p>
+
+  <!-- AFTER SONG SCAN -->
+
+</div>
+<div class="mt-4 d-none" id="afterSong">
+  <p class="song-sub">
+    🎧 After listening to the song,<br>
+    💖 click the button below
+  </p>
+
+  <button class="hero-btn mt-2" onclick="openThankYou()">
+   💖 With All My Love
+
+  </button>
+
+</div>
+
+
+  <button class="btn btn-pink  back-btn" onclick="back()">Back ⬅️</button>
+
+</div>
+
+<!-- PHOTOS PAGE -->
+<div class="page text-center p-4 d-none memories-page" id="photosPage">
+  <h2 class="memories-title">
+    📸 Our Beautiful Memories 💞
+  </h2>
+
+  <p class="memories-sub">
+    Every picture holds a heartbeat of us ✨
+  </p>
+
+  <div class="photos-grid mt-4">
+    <img src="images/pic10.jpeg">
+    <img src="images/pic1.jpg">
+    <img src="images/pic8.jpeg">
+    <img src="images/pic5.jpeg">
+    <img src="images/pic4.jpg">
+    <img src="images/pic3.jpg">
+    <img src="images/pic6.jpeg">
+    <img src="images/pic2.jpg">
+    <img src="images/pic7.jpeg">
+    <img src="images/pic9.jpeg">
+  </div>
+
+  <button class="btn btn-pink back-btn" onclick="back()">Back ⬅️</button>
+
+
+
+</div>
+<!-- THANK YOU PAGE -->
+<div class="page text-center p-4 d-none hero-page" id="thankYouPage">
+
+  <div class="hero-card">
+    <div class="hero-icons">💖 💕 💞</div>
+
+    <h1 class="hero-title">
+      Thank You
+      <br>
+      <span>My Love</span> ❤️
+    </h1>
+
+    <p class="hero-small mt-3">
+      For being you,  
+      for loving me,  
+      for everything 🥹✨
+    </p>
+
+    <p class="hero-foot mt-3">
+      This little page is nothing compared to  
+      what you mean to me 💘
+    </p>
+
+    <button class="hero-btn mt-4" onclick="restart()">
+      🔁 Start Again
+    </button>
+  </div>
+
+</div>
+
+
+
+
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
